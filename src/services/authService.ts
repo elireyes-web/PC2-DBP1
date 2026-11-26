@@ -1,4 +1,4 @@
-import {api} from '..api/client';
+import { api } from '../api/client';
 import type{
     RegisterRequest,
     LoginRequest,
@@ -10,5 +10,10 @@ export const authService={
     return response.data;;
     },
     login:async(data:LoginRequest)=>{
-        const response = await api.post<LoginResponse>('/auth/login',data)
-}
+        const response = await api.post<LoginResponse>('/auth/login',data);
+    return response.data;
+    },
+    logout:()=>{
+        localStorage.removeItem('token');
+    },
+};

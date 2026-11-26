@@ -14,10 +14,11 @@ export interface LoginResponse {
 
 export interface Space {
   id: number;
-  name: string;
-  campus: string;
-  capacity: number;
-  availableSlots: number;
+  title: string;
+  author: string;
+  category: number;
+  availableCopies: number;
+  description:string;
 }
 
 export interface Slot {

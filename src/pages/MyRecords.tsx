@@ -48,7 +48,9 @@ export default function MyRecords() {
     try {
 
       await recordService.finish(id);
-
+      if (!window.confirm('¿Deseas realizar esta reserva?')) {
+        return;
+    }
       setSuccess('Registro finalizado correctamente');
 
       await loadRecords();
